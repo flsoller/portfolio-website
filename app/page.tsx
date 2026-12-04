@@ -1,5 +1,5 @@
 import Hero from '@/components/Hero';
-import Achievements from '@/components/Achievements';
+import Career from '@/components/Career';
 import ProjectPreview from '@/components/ProjectPreview';
 import WritingPreview from '@/components/WritingPreview';
 import StructuredData from '@/components/StructuredData';
@@ -8,8 +8,12 @@ export default function Home() {
   const personData = {
     '@type': 'Person',
     name: 'Florian Soller',
-    jobTitle: 'Senior Software Developer',
-    description: 'Senior Software Developer specializing in backend development on AWS. Focused on serverless architectures, AI/LLM integration, API design, and PostgreSQL databases.',
+    jobTitle: 'Team Lead',
+    worksFor: {
+      '@type': 'Organization',
+      name: 'Safety io',
+    },
+    description: 'Team Lead for MSA Grid AI & Core at Safety io. Hands-on with AWS serverless architectures, event-driven platforms, agentic AI on Bedrock, and PostgreSQL.',
     url: 'https://flsoller.dev',
     sameAs: [
       'https://github.com/flsoller',
@@ -28,8 +32,10 @@ export default function Home() {
       'PostgreSQL',
       'Lambda Functions',
       'API Design',
-      'Docker',
+      'AWS Bedrock',
+      'Event-Driven Architecture',
       'Backend Development',
+      'Engineering Leadership',
     ],
   };
 
@@ -37,7 +43,7 @@ export default function Home() {
     '@type': 'WebSite',
     name: 'Florian Soller',
     url: 'https://flsoller.dev',
-    description: 'Personal web presence of Florian Soller, Senior Software Developer specializing in AWS and backend development.',
+    description: 'Personal web presence of Florian Soller, Team Lead and backend engineer specializing in AWS.',
     author: {
       '@type': 'Person',
       name: 'Florian Soller',
@@ -48,10 +54,10 @@ export default function Home() {
     <>
       <StructuredData data={personData} />
       <StructuredData data={websiteData} />
-      <main>
+      <main className="container">
         <Hero />
         <WritingPreview />
-        <Achievements />
+        <Career />
         <ProjectPreview />
       </main>
     </>

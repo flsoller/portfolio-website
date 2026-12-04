@@ -1,229 +1,88 @@
 import { Metadata } from 'next';
+import { tokistack } from '@/lib/project';
+import SectionHead from '@/components/SectionHead';
+import ArchGrid from '@/components/ArchGrid';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: 'Tokistack - Featured Project | Florian Soller',
-  description: 'A serverless time logging and tracking application built with AWS Lambda, API Gateway, and PostgreSQL.',
+  description: 'Working-time recording for teams on trust-based hours. Serverless on AWS with TypeScript, Rust, Angular and PostgreSQL.',
 };
 
 export default function ProjectPage() {
   return (
-    <main className={styles.main}>
+    <main className="container">
+      <header className={styles.header}>
+        <p className={styles.eyebrow}>project · status: {tokistack.status}</p>
+        <h1 className={styles.title}>{tokistack.name}</h1>
+        <p className={styles.lead}>
+          Working-time recording for German teams on trust-based hours (Vertrauensarbeitszeit).
+          Since the 2022 Federal Labour Court ruling, employers have to record working time. Tokistack
+          aims to make those records hold up, without turning them into surveillance.
+        </p>
+        <p className={styles.lead}>
+          It started as a request from a friend. It&apos;s also my showcase for clean code, solid testing
+          and automated pipelines, all in one monorepo.
+        </p>
+        <div className={styles.links}>
+          <a className="btn" href={tokistack.links.site} target="_blank" rel="noopener noreferrer">
+            tokistack.com ↗
+          </a>
+          <a className="btn" href={tokistack.links.app} target="_blank" rel="noopener noreferrer">
+            app ↗
+          </a>
+          <a className="btn" href={tokistack.links.source} target="_blank" rel="noopener noreferrer">
+            source ↗
+          </a>
+        </div>
+      </header>
+
       <section className={styles.section}>
-        <div className="container">
-          {/* Project Header */}
-          <div className={styles.header}>
-            <h2 className={styles.title}>
-              Featured Project
-            </h2>
-          </div>
+        <SectionHead title="Architecture" meta="4 layers" />
+        <ArchGrid variant="detail" />
+      </section>
 
-          {/* Project Overview */}
-          <div className={styles.overview}>
-            <h3 className={styles.projectTitle}>
-              Tokistack
-            </h3>
-            <p className={styles.projectSubtitle}>
-              Instead of a collection of different projects, here you'll find a showcase for clean code,
-              solid testing and efficient automation pipelines all wrapped up in a monorepo.
-            </p>
-            <p className={styles.projectSubtitle}>
-              A serverless hour and expense tracking application still being developed.
-              The idea and motivation for the project was driven by a request from a friend.
-            </p>
-
-            <div className={styles.links}>
-              <a
-                href="https://app.tokistack.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.link}
-              >
-                <span>Live Demo</span>
-              </a>
-              <a
-                href="https://github.com/CodrinoApps/tokistack"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.link}
-              >
-                <span>Source Code</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Architecture Grid */}
-          <div className={styles.architectureGrid}>
-            {/* Backend & API Architecture */}
-            <div className={styles.architectureCard}>
-              <h4 className={styles.architectureTitle}>
-                <span>Backend & API Architecture</span>
-              </h4>
-              <ul className={styles.architectureList}>
-                {[
-                  'Node.js/TypeScript backend services',
-                  'API Gateway integration and routing',
-                  'Lambda authorizer pattern',
-                  'RESTful API design principles',
-                  'Error handling and structured logging',
-                ].map((item, index) => (
-                  <li key={index} className={styles.architectureItem}>
+      <section className={styles.section}>
+        <SectionHead title="Technical stack" />
+        <dl className={styles.stack}>
+          {tokistack.stack.map(({ group, items }) => (
+            <div key={group} className={styles.stackRow}>
+              <dt>{group}</dt>
+              <dd>
+                {items.map((item) => (
+                  <span key={item} className={styles.tag}>
                     {item}
-                  </li>
+                  </span>
                 ))}
-              </ul>
+              </dd>
             </div>
+          ))}
+        </dl>
+      </section>
 
-            {/* AWS Infrastructure & DevOps */}
-            <div className={styles.architectureCard}>
-              <h4 className={styles.architectureTitle}>
-                <span>AWS Infrastructure & DevOps</span>
-              </h4>
-              <ul className={styles.architectureList}>
-                {[
-                  'AWS CDK (Infrastructure as Code)',
-                  'S3 for code artifact management',
-                  'GitHub Actions CI/CD pipeline',
-                  'Terraform managed Cloudflare CDN',
-                  'Monorepo with PNPM workspaces & Turbo',
-                  '1-Click release pipeline',
-                ].map((item, index) => (
-                  <li key={index} className={styles.architectureItem}>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <section className={styles.section}>
+        <SectionHead title="Architecture highlights" />
+        <div className={styles.prose}>
+          <p>
+            Serverless-first: all compute runs in Lambda. TypeScript handles the API and authentication,
+            and a Rust Lambda with a companion CLI handles admin tasks such as inviting users from the
+            waitlist. A custom authorizer Lambda on API Gateway guards access.
+          </p>
+          <p>
+            The data model follows the law rather than a typical timesheet: the daily record is the aggregate
+            root, with breaks and absences in the same stream. It lives in Neon Postgres and is accessed through
+            Drizzle from TypeScript and sqlx from Rust. The Angular frontend talks to the API through API Gateway.
+          </p>
+        </div>
+      </section>
 
-            {/* Database & Data Layer */}
-            <div className={styles.architectureCard}>
-              <h4 className={styles.architectureTitle}>
-                <span>Database & Data Layer</span>
-              </h4>
-              <ul className={styles.architectureList}>
-                {[
-                  'Neon Postgres serverless database',
-                  'Drizzle ORM for type-safe queries',
-                  'Database migrations with Drizzle Kit',
-                  'Multi-tenant data schema design',
-                ].map((item, index) => (
-                  <li key={index} className={styles.architectureItem}>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* User Interface Layer */}
-            <div className={styles.architectureCard}>
-              <h4 className={styles.architectureTitle}>
-                <span>User Interface Layer</span>
-              </h4>
-              <ul className={styles.architectureList}>
-                {[
-                  'Angular with a custom UI library',
-                  'Component-based UI architecture',
-                ].map((item, index) => (
-                  <li key={index} className={styles.architectureItem}>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Tech Stack */}
-          <div className={styles.techStack}>
-            <h3 className={styles.techStackTitle}>Technical Stack</h3>
-            <div className={styles.techGrid}>
-              {/* AWS Infrastructure */}
-              <div className={styles.techCategory}>
-                <h4 className={styles.techCategoryTitle}>
-                  AWS Infrastructure
-                </h4>
-                <div className={styles.techList}>
-                  {['AWS CDK', 'CloudFormation', 'Lambda', 'API Gateway', 'S3'].map((tech, index) => (
-                    <span key={index} className={styles.techTag}>
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Backend & API */}
-              <div className={styles.techCategory}>
-                <h4 className={styles.techCategoryTitle}>
-                  Backend & API
-                </h4>
-                <div className={styles.techList}>
-                  {['Node.js', 'TypeScript'].map((tech, index) => (
-                    <span key={index} className={styles.techTag}>
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Database & ORM */}
-              <div className={styles.techCategory}>
-                <h4 className={styles.techCategoryTitle}>
-                  Database & ORM
-                </h4>
-                <div className={styles.techList}>
-                  {['Neon Postgres', 'Drizzle ORM', 'Migrations'].map((tech, index) => (
-                    <span key={index} className={styles.techTag}>
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* DevOps & Tooling */}
-              <div className={styles.techCategory}>
-                <h4 className={styles.techCategoryTitle}>
-                  DevOps & Tooling
-                </h4>
-                <div className={styles.techList}>
-                  {['GitHub Actions', 'Jest', 'Turbo', 'PNPM Workspaces'].map((tech, index) => (
-                    <span key={index} className={styles.techTag}>
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Frontend */}
-              <div className={styles.techCategory}>
-                <h4 className={styles.techCategoryTitle}>
-                  Frontend
-                </h4>
-                <div className={styles.techList}>
-                  {['Angular', 'Cloudflare'].map((tech, index) => (
-                    <span key={index} className={styles.techTag}>
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Architecture Highlights */}
-          <div className={styles.highlights}>
-            <h3 className={styles.highlightsTitle}>Architecture Highlights</h3>
-            <p className={styles.highlightsParagraph}>
-              The application follows a serverless-first approach where all compute happens in Lambda functions.
-              The authentication flow relies on a dedicated custom Authorizer Lambda attached to API Gateway for access controls.
-            </p>
-            <p className={styles.highlightsParagraph}>
-              The database layer uses Neon Postgres with Drizzle ORM for type-safe database operations. Connection
-              pooling is optimized for serverless environments. A Vue 3 interface provides user access to the backend API.
-            </p>
-            <h3 className={styles.highlightsTitle}>Current Status</h3>
-            <p className={styles.highlightsParagraph}>
-              The project is currently in progress, building out the backend API implementations and UI components.
-            </p>
-          </div>
+      <section className={styles.section}>
+        <SectionHead title="Current status" meta={tokistack.status} />
+        <div className={styles.prose}>
+          <p>
+            In development and working towards a first release. The marketing site at tokistack.com is live,
+            with a development partner program and free working-time calculators for break and rest periods.
+          </p>
         </div>
       </section>
     </main>

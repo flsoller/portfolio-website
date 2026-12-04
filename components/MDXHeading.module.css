@@ -1,22 +1,21 @@
 .heading {
   position: relative;
-  scroll-margin-top: 100px;
+  scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
 .anchor {
-  position: absolute;
-  margin-left: 0.5rem;
-  color: var(--color-text-secondary);
-  text-decoration: none;
+  margin-left: 0.5em;
+  color: var(--dim);
+  text-decoration: none !important;
   opacity: 0;
-  transition: opacity 0.2s ease;
-  cursor: pointer;
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
 
-.heading:hover .anchor {
+.heading:hover .anchor,
+.anchor:focus-visible {
   opacity: 1;
 }
 
 .anchor:hover {
-  color: var(--color-accent);
+  color: var(--accent);
 }

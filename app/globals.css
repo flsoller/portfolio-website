@@ -1,32 +1,26 @@
 :root {
-  /* Dark mode color palette - enabled by default */
-  --primary-dark: #0a0e14;
-  --primary-medium: #1a1f2e;
-  --primary-light: #2d3748;
-  --text-primary: #e2e8f0;
-  --text-secondary: #a0aec0;
-  --text-muted: #9fb3ca;
-  --bg-primary: #0f1419;
-  --bg-secondary: #1a1f2e;
-  --bg-tertiary: #2d3748;
-  --accent-blue: #4299e1;
-  --accent-blue-light: #63b3ed;
-  --border-color: #2d3748;
-  --code-bg: #1a1f2e;
+  /* Palette — squid-ink base, smile-adjacent orange, AWS service-category hints */
+  --bg: #0b111a;
+  --panel: #111a26;
+  --line: #22303f;
+  --fg: #dde3ea;
+  --fg-strong: #ffffff;
+  --dim: #8492a3;
+  --accent: #ff9f1c;
+  --status: #3ccfb4;
 
-  /* Spacing */
-  --spacing-xs: 0.5rem;
-  --spacing-sm: 1rem;
-  --spacing-md: 2rem;
-  --spacing-lg: 3rem;
-  --spacing-xl: 4rem;
+  --svc-compute: #f5811f;
+  --svc-ml: #1fb89c;
+  --svc-analytics: #9564ff;
+  --svc-integration: #ea2f86;
+  --svc-database: #cf3fd6;
+  --svc-networking: #9564ff;
 
-  /* Transitions */
-  --transition: 0.2s ease;
+  /* Typography (self-hosted via @fontsource-variable, imported in app/layout.tsx) */
+  --font-sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --font-mono: 'Martian Mono Variable', ui-monospace, monospace;
 
-  /* Typography */
-  --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
-  --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', 'Droid Sans Mono', 'Source Code Pro', monospace;
+  --header-height: 56px;
 }
 
 * {
@@ -37,59 +31,100 @@
 
 html {
   min-height: 100vh;
+  scroll-padding-top: calc(var(--header-height) + 24px);
 }
 
 body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: var(--font-primary);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  line-height: 1.7;
+  font: 400 16px/1.65 var(--font-sans);
+  background-color: var(--bg);
+  color: var(--fg);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Global container for centering all content */
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
 .container {
-  max-width: 880px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 28px;
 }
 
 @media (max-width: 640px) {
   .container {
-    padding: 0 1rem;
+    padding: 0 18px;
   }
 }
 
-/* Very small screens - reduce padding further */
-@media (max-width: 375px) {
-  .container {
-    padding: 0 0.75rem;
-  }
+/* Shared "outline" button used for external links */
+.btn {
+  display: inline-block;
+  font: 400 12px/1 var(--font-mono);
+  text-decoration: none;
+  padding: 12px 16px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  transition: background 0.15s, color 0.15s;
 }
 
-/* Code highlighting styles for blog posts */
+.btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Status pulse dot */
+.pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status);
+  box-shadow: 0 0 0 0 rgba(60, 207, 180, 0.6);
+  animation: pulse 2s infinite;
+  flex: none;
+}
+
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 8px rgba(60, 207, 180, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(60, 207, 180, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+}
+
+/* Code highlighting for blog posts */
 .hljs {
   display: block;
   overflow-x: auto;
-  padding: 1em;
-  background: var(--code-bg);
-  border-radius: 8px;
+  padding: 1.25em;
+  background: var(--panel);
+  border: 1px solid var(--line);
 }
 
 .hljs-comment,
-.hljs-quote {
-  color: var(--text-muted);
+.hljs-quote,
+.hljs-meta {
+  color: var(--dim);
   font-style: italic;
 }
 
 .hljs-keyword,
 .hljs-selector-tag,
-.hljs-subst {
-  color: var(--accent-blue-light);
-  font-weight: bold;
+.hljs-subst,
+.hljs-built_in,
+.hljs-builtin-name {
+  color: #b79bff;
 }
 
 .hljs-number,
@@ -97,71 +132,37 @@ body {
 .hljs-variable,
 .hljs-template-variable,
 .hljs-tag .hljs-attr {
-  color: #f08d49;
+  color: var(--accent);
 }
 
 .hljs-string,
 .hljs-doctag {
-  color: #7ec699;
+  color: var(--status);
 }
 
 .hljs-title,
 .hljs-section,
-.hljs-selector-id {
-  color: #fac863;
-  font-weight: bold;
-}
-
+.hljs-selector-id,
 .hljs-type,
 .hljs-class .hljs-title {
-  color: #fac863;
+  color: #ffd27a;
 }
 
 .hljs-tag,
 .hljs-name,
-.hljs-attribute {
-  color: var(--accent-blue);
-  font-weight: normal;
+.hljs-attribute,
+.hljs-attr {
+  color: #7fb8ff;
 }
 
 .hljs-regexp,
-.hljs-link {
-  color: #c594c5;
-}
-
+.hljs-link,
 .hljs-symbol,
 .hljs-bullet {
-  color: #c594c5;
+  color: #f37fb7;
 }
 
-.hljs-built_in,
-.hljs-builtin-name {
-  color: var(--accent-blue-light);
-}
-
-.hljs-meta {
-  color: var(--text-muted);
-}
-
-.hljs-deletion {
-  background: #5f3a3a;
-}
-
-.hljs-addition {
-  background: #354a35;
-}
-
-.hljs-emphasis {
-  font-style: italic;
-}
-
-.hljs-strong {
-  font-weight: bold;
-}
-
-/* Mobile bottom navigation spacing */
-@media (max-width: 640px) {
-  body {
-    padding-bottom: 5rem;
-  }
-}
+.hljs-deletion { background: #4a2430; }
+.hljs-addition { background: #173a33; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 600; }

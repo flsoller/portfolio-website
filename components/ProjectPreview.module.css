@@ -1,76 +1,42 @@
 .section {
-  width: 100%;
-  background-color: var(--bg-primary);
-  padding: 4rem 0;
+  margin-bottom: 24px;
 }
 
-.title {
-  font-size: 1.8rem;
-  font-weight: 600;
-  margin-bottom: 2rem;
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
-  text-align: center;
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
 }
 
-.card {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 2rem;
+.name {
+  font: 600 40px/1.1 var(--font-mono);
+  letter-spacing: -0.04em;
+  color: var(--fg-strong);
 }
 
-.cardTitle {
-  font-size: 2rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 0.5rem;
-  letter-spacing: -0.02em;
-}
-
-.cardSubtitle {
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  margin-bottom: 1rem;
+.pitch {
+  color: var(--dim);
+  max-width: 60ch;
+  margin-top: 8px;
 }
 
 .links {
   display: flex;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--accent-blue);
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
-  transition: color 0.2s;
-}
-
-.link:hover {
-  color: var(--accent-blue-light);
-}
-
-.description {
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  margin-bottom: 1.5rem;
-}
-
-.detailsLink {
+.more {
   display: inline-block;
-  color: var(--accent-blue);
+  margin-top: 16px;
+  font: 400 12px/1 var(--font-mono);
+  color: var(--accent);
   text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
-  transition: color 0.2s;
 }
 
-.detailsLink:hover {
-  color: var(--accent-blue-light);
+.more:hover {
+  text-decoration: underline;
 }
