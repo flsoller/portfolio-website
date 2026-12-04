@@ -1,0 +1,108 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+}
+
+.cell {
+  padding: 22px;
+  border-right: 1px solid var(--line);
+}
+
+.cell:last-child {
+  border-right: 0;
+}
+
+.label {
+  font: 400 11px/1.4 var(--font-mono);
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.list {
+  list-style: none;
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.list li {
+  padding: 1px 0;
+}
+
+.list li::before {
+  content: "› ";
+  color: var(--line);
+}
+
+/* Detail variant: two columns, more room per area */
+.detail {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.detail .cell {
+  padding: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail .cell:nth-child(2n) {
+  border-right: 0;
+}
+
+.detail .cell:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.detail .label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.detail .list {
+  font-size: 15px;
+  display: grid;
+  gap: 4px;
+}
+
+@media (max-width: 860px) {
+  .grid,
+  .detail {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cell,
+  .detail .cell {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .cell:nth-last-child(-n + 2),
+  .detail .cell:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .grid,
+  .detail {
+    grid-template-columns: 1fr;
+  }
+
+  .cell,
+  .detail .cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cell:nth-last-child(-n + 2),
+  .detail .cell:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cell:last-child,
+  .detail .cell:last-child {
+    border-bottom: 0;
+  }
+}

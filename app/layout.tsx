@@ -1,29 +1,32 @@
 import type { Metadata } from "next";
+// Fonts are self-hosted from npm (Fontsource) so builds never depend on fetching Google Fonts
+import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource-variable/martian-mono";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/next";
+
+const description =
+  "Team Lead for MSA Grid AI & Core at Safety io. Hands-on with AWS serverless architectures, event-driven platforms, agentic AI on Bedrock, and PostgreSQL.";
 
 export const metadata: Metadata = {
-  title: "Florian Soller - Senior Software Developer",
-  description: "Senior Software Developer specializing in backend development on AWS. Focused on serverless architectures, AI/LLM integration, API design, and PostgreSQL databases.",
-  icons: {
-    icon: '/vercel.svg',
-  },
+  title: "Florian Soller - Team Lead & Backend Engineer",
+  description,
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://flsoller.dev',
-    siteName: 'Florian Soller',
-    title: 'Florian Soller - Senior Software Developer',
-    description: 'Senior Software Developer specializing in backend development on AWS. Focused on serverless architectures, AI/LLM integration, API design, and PostgreSQL databases.',
+    type: "website",
+    locale: "en_US",
+    url: "https://flsoller.dev",
+    siteName: "Florian Soller",
+    title: "Florian Soller - Team Lead & Backend Engineer",
+    description,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Florian Soller - Senior Software Developer',
-    description: 'Senior Software Developer specializing in backend development on AWS.',
+    card: "summary_large_image",
+    title: "Florian Soller - Team Lead & Backend Engineer",
+    description,
   },
-  metadataBase: new URL('https://flsoller.dev'),
+  metadataBase: new URL("https://flsoller.dev"),
 };
 
 export default function RootLayout({
@@ -33,20 +36,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <style>{`
-          :where(h1) {
-            margin-block: 0.67em;
-            font-size: 2em;
-          }
-        `}</style>
-      </head>
-      <body className="antialiased">
+      <body>
         <Navigation />
-        <main style={{ flex: 1 }}>
+        <div style={{ flex: 1 }}>
           {children}
           <Analytics />
-        </main>
+        </div>
         <Footer />
       </body>
     </html>

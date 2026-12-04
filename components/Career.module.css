@@ -1,0 +1,193 @@
+/* Role = group header (left), achievements = nested records on a timeline (right) */
+.section {
+  margin-bottom: 72px;
+}
+
+.role {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 40px;
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+}
+
+.role:first-child {
+  border-top: 0;
+  padding-top: 16px;
+}
+
+.head,
+.body,
+.record > * {
+  min-width: 0;
+}
+
+.head {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  align-self: start;
+}
+
+.when {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 11px/1 var(--font-mono);
+  color: var(--dim);
+}
+
+.current .when {
+  color: var(--accent);
+}
+
+.roleTitle {
+  font: 400 17px/1.3 var(--font-mono);
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin-top: 12px;
+}
+
+.current .roleTitle {
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.team {
+  font-size: 14px;
+  color: var(--dim);
+  margin-top: 4px;
+}
+
+.body {
+  border-left: 1px solid var(--line);
+  padding-left: 32px;
+  display: grid;
+  gap: 36px;
+}
+
+.summary {
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.summary b {
+  color: var(--fg-strong);
+  font-weight: 500;
+}
+
+.record {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  position: relative;
+}
+
+.record::before {
+  content: "";
+  position: absolute;
+  left: -36px;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  background: var(--bg);
+  border: 1px solid var(--dim);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.record:hover::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.recordTitle {
+  font: 500 16px/1.45 var(--font-sans);
+  color: var(--fg-strong);
+}
+
+.recordText {
+  color: var(--dim);
+  font-size: 15px;
+  max-width: 62ch;
+  margin-top: 6px;
+}
+
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 12px;
+  list-style: none;
+  font: 400 11px/1.6 var(--font-mono);
+}
+
+.service {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dim);
+}
+
+.service::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--c);
+  flex: none;
+}
+
+.metrics {
+  text-align: right;
+  min-width: 110px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.metrics dt {
+  font: 600 26px/1 var(--font-mono);
+  color: var(--accent);
+}
+
+.metrics div + div dt {
+  font-size: 18px;
+  color: var(--fg);
+}
+
+.metrics dd {
+  font: 400 10px/1.4 var(--font-mono);
+  color: var(--dim);
+  margin-top: 6px;
+}
+
+@media (max-width: 860px) {
+  .role {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .head {
+    position: static;
+  }
+
+  .body {
+    padding-left: 20px;
+  }
+
+  .record {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .record::before {
+    left: -24px;
+  }
+
+  .metrics {
+    text-align: left;
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 28px;
+  }
+}

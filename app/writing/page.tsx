@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
-import { format } from 'date-fns';
 import { getAllPosts } from '@/lib/posts';
+import PostRecord from '@/components/PostRecord';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
@@ -13,59 +12,26 @@ export default function WritingPage() {
   const posts = getAllPosts();
 
   return (
-    <main className={styles.main}>
-      <section className={styles.section}>
-        <div className="container">
-          <h1 className={styles.title}>
-            Technical Writing
-          </h1>
-          <p className={styles.subtitle}>
-            Occasional posts about technical challenges, AWS services, and backend development
-          </p>
+    <main className="container">
+      <header className={styles.header}>
+        <p className={styles.eyebrow}>
+          writing · {posts.length} {posts.length === 1 ? 'record' : 'records'}
+        </p>
+        <h1 className={styles.title}>Technical writing</h1>
+        <p className={styles.lead}>
+          Occasional posts about technical challenges, AWS services, and backend development.
+        </p>
+      </header>
 
-          {posts.length === 0 ? (
-            <div className={styles.placeholder}>
-              <p className={styles.placeholderText}>
-                Posts coming soon...
-              </p>
-            </div>
-          ) : (
-            <div className={styles.postsGrid}>
-              {posts.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/writing/${post.slug}`}
-                  className={styles.postCard}
-                >
-                  <div className={styles.postMeta}>
-                    <time className={styles.postDate}>
-                      {format(new Date(post.date), 'MMMM d, yyyy')}
-                    </time>
-                    {post.tags && post.tags.length > 0 && (
-                      <div className={styles.postTags}>
-                        {post.tags.map((tag, index) => (
-                          <span key={index} className={styles.postTag}>
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <h2 className={styles.postTitle}>
-                    {post.title}
-                  </h2>
-                  <p className={styles.postDescription}>
-                    {post.description}
-                  </p>
-                  <span className={styles.readMore}>
-                    Read more →
-                  </span>
-                </Link>
-              ))}
-            </div>
-          )}
+      {posts.length === 0 ? (
+        <p className={styles.empty}>No records yet.</p>
+      ) : (
+        <div className={styles.list}>
+          {posts.map((post, index) => (
+            <PostRecord key={post.slug} post={post} seq={posts.length - index} headingLevel="h2" />
+          ))}
         </div>
-      </section>
+      )}
     </main>
   );
 }

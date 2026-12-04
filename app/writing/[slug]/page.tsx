@@ -60,6 +60,8 @@ export default async function PostPage({ params }: PageProps) {
     notFound();
   }
 
+  const readingMinutes = Math.max(1, Math.round(post.content.split(/\s+/).length / 220));
+
   const blogPostingData = {
     '@type': 'BlogPosting',
     headline: post.title,
@@ -84,45 +86,37 @@ export default async function PostPage({ params }: PageProps) {
   return (
     <>
       <StructuredData data={blogPostingData} />
-      <main className={styles.main}>
+      <main className="container">
         <article className={styles.article}>
-        <div className="container">
-          {/* Back Link */}
           <Link href="/writing" className={styles.backLink}>
-            ← Back to Writing
+            ← writing
           </Link>
 
-          {/* Post Header */}
           <header className={styles.header}>
-            <div className={styles.meta}>
-              <time className={styles.date}>
-                {format(new Date(post.date), 'MMMM d, yyyy')}
-              </time>
-              {post.tags && post.tags.length > 0 && (
-                <div className={styles.tags}>
-                  {post.tags.map((tag, index) => (
-                    <span key={index} className={styles.tag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-            <h1 className={styles.title}>
-              {post.title}
-            </h1>
-            <p className={styles.description}>
-              {post.description}
+            <p className={styles.meta}>
+              <time dateTime={post.date}>{format(new Date(post.date), 'yyyy-MM-dd')}</time>
+              {' · '}
+              {readingMinutes} min read
             </p>
+            <h1 className={styles.title}>{post.title}</h1>
+            <p className={styles.description}>{post.description}</p>
+            {post.tags && post.tags.length > 0 && (
+              <div className={styles.tags}>
+                {post.tags.map((tag) => (
+                  <span key={tag} className={styles.tag}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
           </header>
 
-          {/* Post Content */}
           <div className={styles.content}>
             <MDXRemote
               source={post.content}
               components={{
                 a: CustomLink,
-                h2: H2
+                h2: H2,
               }}
               options={{
                 mdxOptions: {
@@ -133,15 +127,13 @@ export default async function PostPage({ params }: PageProps) {
             />
           </div>
 
-          {/* Back to Writing */}
-          <div className={styles.footer}>
+          <footer className={styles.footer}>
             <Link href="/writing" className={styles.backLink}>
-              ← Back to Writing
+              ← all writing
             </Link>
-          </div>
-        </div>
-      </article>
-    </main>
+          </footer>
+        </article>
+      </main>
     </>
   );
 }
